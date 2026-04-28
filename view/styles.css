@@ -1,0 +1,289 @@
+/* =========================
+   GLOBAL RESET + VARIABLES
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--secondary-color);
+  line-height: 1.6;
+  background: linear-gradient(135deg, var(--light-color), #ffffff);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* COLOR VARIABLES */
+:root {
+  --primary-color: #0a0a73;
+  --dark-color: #02021a;
+  --shapes-color: #8585b9;
+  --light-color: #e7e7f2;
+  --tertiary-color: #d21b25;
+}
+
+/* =========================
+   AUTH PAGE WRAPPER
+========================= */
+.auth-page {
+  width: 90%;
+  max-width: 1000px;
+}
+
+/* CARD CONTAINER */
+.auth-card {
+  display: flex;
+  height: 65vh;
+  border-radius: 2rem;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: popIn 0.8s ease;
+  background: white;
+}
+
+/* ANIMATION */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================
+   IMAGE SIDE
+========================= */
+.auth-image-side {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1);
+  transition: 0.6s ease;
+}
+
+.auth-card:hover .auth-image {
+  transform: scale(1.2);
+}
+
+/* OVERLAY */
+.auth-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: rgba(10, 10, 115, 0.65);
+  width: 100%;
+  height: 100%;
+  color: white;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.auth-logo {
+  width: 60px;
+  animation: floatLogo 3s infinite ease-in-out;
+}
+
+@keyframes floatLogo {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.auth-tagline {
+  font-size: 1.2rem;
+  color: #dcdcff;
+}
+
+/* =========================
+   FORM SIDE
+========================= */
+.auth-form-side {
+  flex: 1;
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: fadeRight 1s ease;
+}
+
+@keyframes fadeRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.auth-form-side h2 {
+  font-size: 2.8rem;
+  color: var(--primary-color);
+}
+
+.auth-subtext {
+  font-size: 1.4rem;
+  margin-bottom: 2rem;
+  color: var(--shapes-color);
+}
+
+/* FORM */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-field label {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.auth-field input,
+.auth-field select {
+  padding: 1.2rem;
+  border-radius: 1rem;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: 0.3s;
+  font-size: 1.4rem;
+}
+
+.auth-field input:focus,
+.auth-field select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(10, 10, 115, 0.2);
+}
+
+/* BUTTON */
+.auth-btn {
+  margin-top: 1rem;
+  padding: 1.3rem;
+  border: none;
+  border-radius: 1rem;
+  background: var(--primary-color);
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-btn:hover {
+  background: var(--dark-color);
+  transform: translateY(-3px);
+}
+
+/* SWITCH LINK */
+.auth-switch {
+  margin-top: 2rem;
+  font-size: 1.3rem;
+}
+
+.auth-switch a {
+  color: var(--tertiary-color);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* =========================
+   SMALL DIFFERENCES (LOGIN vs SIGNUP)
+========================= */
+
+/* LOGIN subtle glow */
+.login-card .auth-btn {
+  box-shadow: 0 0 15px rgba(10, 10, 115, 0.3);
+}
+
+/* SIGNUP slightly different animation feel */
+.signup-card {
+  animation: popIn 1s ease;
+}
+.signup-card .auth-btn {
+  background: linear-gradient(135deg, var(--primary-color), #3a3ad6);
+}
+
+/* HOME PAGE */
+/* HERO BACKGROUND */
+.hero {
+  height: 100vh;
+  background: url("images/your-hero-image.jpg") no-repeat center/cover;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAVBAR (transparent) */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: transparent;
+  position: absolute;
+  width: 100%;
+  top: 0;
+}
+
+/* HERO CONTENT CENTERED */
+.hero-content {
+  margin: auto;
+  text-align: center;
+  color: white;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+/* BUTTONS */
+.hero-btn {
+  padding: 12px 25px;
+  margin: 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.hero-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* SIMPLE ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

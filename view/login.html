@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WorkHaven - Login</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="auth-page">
+      <div class="auth-card login-card">
+        <!-- LEFT SIDE IMAGE -->
+        <div class="auth-image-side">
+          <img src="images/img1.jpg" alt="WorkSpace Image" class="auth-image" />
+
+          <div class="auth-overlay">
+            <img src="images/logo.png" alt="WorkHaven Logo" class="auth-logo" />
+            <h2>WorkHaven</h2>
+            <p>
+              Your calm corner for bold ideas — plan smarter, move faster, and
+              build together without the noise.
+            </p>
+            <span class="auth-tagline">Clarity Creates Momentum</span>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE FORM -->
+        <div class="auth-form-side">
+          <div class="card">
+            <h2>Welcome Back</h2>
+            <p class="auth-subtext">Login to continue to your workspace</p>
+
+            <form class="auth-form" action="/login" method="POST">
+              <div class="auth-field">
+                <label for="username">Username</label>
+                <input
+                  type="text"
+                  id="username"
+                  name="username"
+                  placeholder="Enter username"
+                />
+              </div>
+
+              <div class="auth-field">
+                <label for="password">Password</label>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Enter password"
+                />
+              </div>
+
+              <button type="submit" class="auth-btn">Login</button>
+            </form>
+            <script>
+              const urlParams = new URLSearchParams(window.location.search);
+              const card = document.querySelector(".card");
+              const form = document.querySelector("form");
+
+              if (urlParams.get("error") === "invalid") {
+                const errorDiv = document.createElement("div");
+                errorDiv.style.cssText =
+                  "color: #dc3545; background: #f8d7da; padding: 1rem; border-radius: 0.5rem; margin: 1rem 0; text-align: center;";
+                errorDiv.textContent =
+                  "Invalid username or password. Please try again.";
+                card.insertBefore(errorDiv, form);
+              }
+
+              if (urlParams.get("success") === "registered") {
+                const successDiv = document.createElement("div");
+                successDiv.style.cssText =
+                  "color: #28a745; background: #d4edda; padding: 1rem; border-radius: 0.5rem; margin: 1rem 0; text-align: center;";
+                successDiv.textContent = "Account created! Please login.";
+                card.insertBefore(successDiv, form);
+              }
+            </script>
+
+            <p class="auth-switch">
+              Don’t have an account?
+              <a href="/signup">Create one</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

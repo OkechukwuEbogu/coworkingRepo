@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WorkHaven - Sign Up</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="auth-page">
+      <div class="auth-card signup-card">
+        <!-- LEFT SIDE IMAGE -->
+        <div class="auth-image-side">
+          <img src="images/img2.jpg" alt="Workspace Image" class="auth-image" />
+
+          <div class="auth-overlay">
+            <img src="images/logo.png" alt="WorkHaven Logo" class="auth-logo" />
+            <h2>WorkHaven</h2>
+            <p>
+              Your calm corner for bold ideas — plan smarter, move faster, and
+              build together without the noise.
+            </p>
+            <span class="auth-tagline">Clarity Creates Momentum</span>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE FORM -->
+        <div class="auth-form-side">
+          <h2>Create Account</h2>
+          <p class="auth-subtext">Join WorkHaven today</p>
+
+          <form class="auth-form" action="/signup" method="POST">
+            <div class="auth-field">
+              <label>Username</label>
+              <input
+                type="text"
+                name="username"
+                placeholder="Choose username"
+              />
+            </div>
+
+            <div class="auth-field">
+              <label>Password</label>
+              <input
+                type="password"
+                name="password"
+                placeholder="Create password"
+              />
+            </div>
+
+            <div class="auth-field">
+              <label for="role">Account Type</label>
+              <select name="role">
+                <option value="user">Coworker</option>
+                <option value="admin">Owner</option>
+              </select>
+            </div>
+
+            <button type="submit" class="auth-btn">Sign Up</button>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account?
+            <a href="/login">Login</a>
+          </p>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.querySelector("form").addEventListener("submit", function () {
+        const message = document.getElementById("message");
+        message.innerHTML = "<p>Loading...</p>";
+      });
+    </script>
+  </body>
+</html>

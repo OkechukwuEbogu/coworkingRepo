@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>View Workspaces</title>
+    <link rel="stylesheet" href="viewAllWorkspaces.css" />
+  </head>
+
+  <body>
+    <div class="navbar">
+      <div class="container nav">
+        <div class="brand">
+          <img src="images/logo.png" />
+          <span>WorkHaven</span>
+        </div>
+
+        <nav class="nav-links">
+          <a href="/">Home</a>
+          <a href="/addWorkspace">Add Workspace</a>
+          <a href="/searchWorkspace">Search Workspace</a>
+          <a href="/workspaces" class="active">View Workspaces</a>
+        </nav>
+
+        <a href="/logout" class="logout">Logout</a>
+      </div>
+    </div>
+
+    <div class="container">
+      <h2>All Workspaces</h2>
+
+      <div id="workspaceList" class="grid">
+        <p>Loading...</p>
+      </div>
+    </div>
+
+    <!-- EDIT MODAL -->
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <span onclick="closeModal()" class="close">&times;</span>
+        <h3>Edit Workspace</h3>
+
+        <form id="editForm">
+          <input type="hidden" id="editId" />
+          <input type="text" id="editName" />
+          <input type="text" id="editLocation" />
+          <input type="number" id="editPrice" />
+
+          <button type="submit">Update</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      console.log("script loaded");
+      async function fetchWorkspaces() {
+        const userRes = await fetch("/api/current-user");
+        const user = await userRes.json();
+
+        const res = await fetch("/api/workspaces");
+        const data = await res.json();
+
+        const list = document.getElementById("workspaceList");
+
+        list.innerHTML = data
+          .map(
+            (w) => `
+    <div class="card">
+      <img src="${w.image || "images/img2.jpg"}" />
+
+      <div class="card-body">
+        <h3>${w.name}</h3>
+        <p>${w.location}</p>
+        <p>Capacity: ${w.capacity}</p>
+        <p>Price: $${w.price}</p>
+
+        <div class="actions" style="display:${user && user.role === "admin" ? "flex" : "none"}">
+          <button onclick="openEdit(${w.id}, '${w.name}', '${w.location}', '${w.price}')">Edit</button>
+          <button onclick="deleteWorkspace(${w.id})">Delete</button>
+        </div>
+      </div>
+    </div>
+  `,
+          )
+          .join("");
+      }
+
+      async function deleteWorkspace(id) {
+        if (!confirm("Delete workspace?")) return;
+
+        await fetch(`/api/workspaces/${id}`, { method: "DELETE" });
+
+        // await fetch(`/workspaces/${id}`, { method: "DELETE" });
+        fetchWorkspaces();
+      }
+
+      function openEdit(id, name, location, price) {
+        document.getElementById("modal").style.display = "block";
+        document.getElementById("editId").value = id;
+        document.getElementById("editName").value = name;
+        document.getElementById("editLocation").value = location;
+        document.getElementById("editPrice").value = price;
+      }
+
+      function closeModal() {
+        document.getElementById("modal").style.display = "none";
+      }
+
+      document
+        .getElementById("editForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const id = document.getElementById("editId").value;
+
+          await fetch(`/api/workspaces/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: editName.value,
+              location: editLocation.value,
+              price: editPrice.value,
+            }),
+          });
+
+          closeModal();
+          fetchWorkspaces();
+        });
+
+      document.addEventListener("DOMContentLoaded", fetchWorkspaces);
+    </script>
+  </body>
+</html>

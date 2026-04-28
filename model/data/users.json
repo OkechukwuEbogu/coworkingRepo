@@ -1,0 +1,12 @@
+[
+  {
+    "username": "okey1",
+    "password": "$2b$10$2vontufOghvfoMjWWPVbLetmadpANyfuvw9ZuvrvC.8WeBdYAhy9S",
+    "role": "admin"
+  },
+  {
+    "username": "okey2",
+    "password": "$2b$10$0EFv/d6UUa5u6HEmqWt6puMFb2xVIEoSs/j3SA2cAZ3ZOwO0a.xeS",
+    "role": "user"
+  }
+]

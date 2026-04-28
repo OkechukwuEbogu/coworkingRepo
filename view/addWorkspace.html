@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Workspace</title>
+    <link rel="stylesheet" href="addWorkspace.css" />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="container nav">
+        <div class="brand">
+          <img src="images/logo.png" />
+          <span>WorkHaven</span>
+        </div>
+
+        <nav class="nav-links">
+          <a href="/">Home</a>
+          <a href="/addWorkspace">Add Workspace</a>
+          <a href="searchWorkspace">Search Workspace</a>
+          <a href="/workspaces">View Workspaces</a>
+        </nav>
+
+        <a href="/logout" class="logout">Logout</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="card">
+        <h2>Add Workspace</h2>
+
+        <form id="workspaceForm" enctype="multipart/form-data">
+          <input
+            type="text"
+            name="name"
+            placeholder="Workspace Name"
+            required
+          />
+          <input type="text" name="location" placeholder="Location" required />
+          <input
+            type="number"
+            name="capacity"
+            placeholder="Capacity"
+            required
+          />
+
+          <div class="checkbox-group">
+            <label
+              ><input type="checkbox" name="amenities" value="wifi" />
+              Wifi</label
+            >
+            <label
+              ><input type="checkbox" name="amenities" value="parking" />
+              Parking</label
+            >
+          </div>
+
+          <select name="transport">
+            <option value="yes">Accessible by Transport</option>
+            <option value="no">Not Accessible</option>
+          </select>
+
+          <input type="number" name="price" placeholder="Price" required />
+
+          <!-- IMAGE INPUT -->
+          <input type="file" name="image" accept="image/*" required />
+
+          <button type="submit" class="btn">Add Workspace</button>
+        </form>
+
+        <div id="message"></div>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("workspaceForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const form = e.target;
+          const formData = new FormData(form);
+
+          // handle multiple amenities
+          const amenities = Array.from(
+            document.querySelectorAll('input[name="amenities"]:checked'),
+          ).map((el) => el.value);
+
+          formData.delete("amenities");
+          amenities.forEach((a) => formData.append("amenities", a));
+
+          try {
+            const res = await fetch("/addWorkspace", {
+              method: "POST",
+              body: formData,
+            });
+
+            const msg = document.getElementById("message");
+
+            if (res.ok) {
+              msg.textContent = "Workspace added!";
+              msg.className = "success";
+              form.reset();
+            } else {
+              msg.textContent = "Failed to add workspace";
+              msg.className = "error";
+            }
+          } catch (err) {
+            console.error(err);
+          }
+        });
+    </script>
+  </body>
+</html>

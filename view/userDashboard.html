@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WorkHaven</title>
+    <link rel="stylesheet" href="home.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container nav">
+        <div class="brand">
+          <img src="images/logo.png" alt="logo" />
+          <span>WorkHaven</span>
+        </div>
+
+        <nav class="nav-links">
+          <a href="/">Home</a>
+          <a href="/addWorkspace">Add Workspace</a>
+          <a href="searchWorkspace">Search Workspace</a>
+          <a href="/workspaces">View Workspaces</a>
+        </nav>
+
+        <a href="/logout" class="logout">Logout</a>
+      </div>
+    </header>
+
+    <main class="hero">
+      <div class="overlay"></div>
+
+      <div class="hero-content">
+        <h1>Welcome To Dashboard</h1>
+        <p>Here's What's Happening On The WorkHaven Workspace Today</p>
+        <p>You Can View & Make Bookings</p>
+
+        <div class="cta">
+          <!-- <a href="/addWorkspace" class="btn primary">Add workspace</a> -->
+          <a href="/workspaces" class="btn primary">View Workspace</a>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const path = window.location.pathname;
+        document.querySelectorAll(".nav-links a[href]").forEach((link) => {
+          if (
+            link.href === window.location.href ||
+            link.getAttribute("href") === path
+          ) {
+            link.classList.add("active");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

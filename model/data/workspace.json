@@ -1,0 +1,15 @@
+[
+  {
+    "name": "theSilentCave",
+    "location": "Calgary, AB.",
+    "capacity": "1",
+    "transport": "no",
+    "price": "600",
+    "amenities": [
+      "wifi",
+      "parking"
+    ],
+    "image": "/uploads/5ac5da267421c656a5def79df92eaf7d",
+    "id": 1777068939805
+  }
+]
